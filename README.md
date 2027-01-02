@@ -79,6 +79,26 @@ g++ -std=c++17 -Wall -Wextra -Werror -pedantic test_pid.cpp -o test_pid
 
 ![Day 53 actual test output](docs/screenshots/day-53-output.svg)
 
+## Day 55: Industrial Alarm Manager (C++)
+
+[`day-55-alarm-manager/`](day-55-alarm-manager/) - A header-only C++17 alarm engine for process values, with deadband hysteresis, on-delay and off-delay timers, priority ordering, operator shelving with automatic expiry, flood suppression by annunciation rate limit, ISA-18.2 style acknowledgement states, and a NaN fail-safe that raises the alarm instead of silently clearing it. Time is passed in by the caller, so the same code runs deterministically in tests, in a scan loop, or against replayed historian data.
+
+Research basis: ANSI/ISA-18.2, Management of Alarm Systems for the Process Industries, treats an alarm as a condition that needs a timely operator response, calls more than 10 new alarms in 10 minutes an alarm flood, and fixes chattering and fleeting alarms with deadbands and on/off delays rather than shelving, as summarised at https://rayluxscada.com/insights/alarm-floods-isa-18-2/ . The standard also defines the alarm states used here (normal, unacknowledged, acknowledged, return-to-normal unacknowledged, and shelved) and keeps shelving as a controlled, time-limited operator action, as explained at https://plccode.ai/alarm-management-isa-18-2-explained .
+
+Design: Each `Alarm` holds its setpoint, deadband, direction, priority and delays, trips at the setpoint, and clears only after the value moves back past the deadband, which is what stops a noisy signal near the limit from chattering. On-delay requires the condition to persist before tripping and off-delay requires the clear to persist before returning, with either timer reset by a fleeting excursion. Shelving is an expiry-timestamped overlay, so the underlying condition keeps being evaluated and annunciation resumes on its own when the shelf lapses. `AlarmManager` applies flood suppression on the annunciation edge with a sliding window (10 per 600 seconds by default), still recording suppressed low and medium alarms as active while always letting high and critical alarms through, and sorts active alarms by priority. A non-finite reading is bad quality and fails safe to an unacknowledged active alarm, bypassing the on-delay, until a finite in-range value proves the loop healthy again.
+
+Tests: 73/73 passing, covering high and low deadband hold and clear, the full ack lifecycle including return-to-normal unacknowledged and re-trip, on-delay and off-delay timing with timer resets, shelving expiry and rejection of non-positive durations, priority sort order, flood suppression with critical bypass and window recovery, NaN and infinity fail-safe behaviour, and config validation.
+
+```bash
+cd day-55-alarm-manager
+g++ -std=c++17 -Wall -Wextra -Werror -pedantic test_alarm_manager.cpp -o test_alarm_manager
+./test_alarm_manager
+g++ -std=c++17 -Wall -Wextra -Werror -pedantic main.cpp -o alarm_demo
+./alarm_demo
+```
+
+![Day 55 actual test output](docs/screenshots/day-55-output.svg)
+
 ## Contributors
 
 - **Mashhood Ali** ([@MASHHOOD2019](https://github.com/MASHHOOD2019)) - author and maintainer.

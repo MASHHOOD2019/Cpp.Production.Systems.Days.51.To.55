@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="576" viewBox="0 0 980 576"><rect width="980" height="576" rx="10" fill="#0b1020"/><circle cx="22" cy="20" r="6" fill="#ff5f57"/><circle cx="44" cy="20" r="6" fill="#febc2e"/><circle cx="66" cy="20" r="6" fill="#28c840"/><text x="88" y="25" fill="#8b9bb4" font-family="monospace" font-size="13">Day 55 - Cpp.Production.Systems.Days.51.To.55 - actual test output</text><text x="18" y="58" fill="#d6deeb" font-family="monospace" font-size="13">PASS: add high alarm</text>
+<text x="18" y="77" fill="#d6deeb" font-family="monospace" font-size="13">PASS: below setpoint stays normal</text>
+<text x="18" y="96" fill="#d6deeb" font-family="monospace" font-size="13">PASS: at setpoint trips high alarm</text>
+<text x="18" y="115" fill="#d6deeb" font-family="monospace" font-size="13">PASS: new trip is unacknowledged</text>
+<text x="18" y="134" fill="#d6deeb" font-family="monospace" font-size="13">PASS: deadband holds alarm at 76</text>
+<text x="18" y="153" fill="#d6deeb" font-family="monospace" font-size="13">PASS: deadband holds alarm at 79.9</text>
+<text x="18" y="172" fill="#d6deeb" font-family="monospace" font-size="13">PASS: below setpoint minus deadband clears</text>
+<text x="18" y="191" fill="#d6deeb" font-family="monospace" font-size="13">PASS: clear before ack is rtn-unack</text>
+<text x="18" y="210" fill="#d6deeb" font-family="monospace" font-size="13">PASS: above low setpoint stays normal</text>
+<text x="18" y="229" fill="#d6deeb" font-family="monospace" font-size="13">PASS: at low setpoint trips</text>
+<text x="18" y="248" fill="#d6deeb" font-family="monospace" font-size="13">PASS: low deadband holds at 21.5</text>
+<text x="18" y="267" fill="#d6deeb" font-family="monospace" font-size="13">PASS: above setpoint plus deadband clears</text>
+<text x="18" y="286" fill="#d6deeb" font-family="monospace" font-size="13">PASS: ack of normal alarm is a no-op</text>
+<text x="18" y="305" fill="#d6deeb" font-family="monospace" font-size="13">PASS: ack of active alarm succeeds</text>
+<text x="18" y="324" fill="#d6deeb" font-family="monospace" font-size="13">PASS: acked alarm stays active</text>
+<text x="18" y="343" fill="#d6deeb" font-family="monospace" font-size="13">PASS: acknowledged flag set</text>
+<text x="18" y="362" fill="#d6deeb" font-family="monospace" font-size="13">PASS: acked alarm clears straight to normal</text>
+<text x="18" y="381" fill="#d6deeb" font-family="monospace" font-size="13">PASS: rtn-unack still needs ack</text>
+<text x="18" y="400" fill="#d6deeb" font-family="monospace" font-size="13">PASS: ack of rtn-unack succeeds</text>
+<text x="18" y="419" fill="#d6deeb" font-family="monospace" font-size="13">PASS: ack of rtn-unack returns to normal</text>
+<text x="18" y="438" fill="#d6deeb" font-family="monospace" font-size="13">PASS: re-trip from rtn-unack is unack again</text>
+<text x="18" y="457" fill="#d6deeb" font-family="monospace" font-size="13">PASS: on-delay blocks instant trip</text>
+<text x="18" y="476" fill="#d6deeb" font-family="monospace" font-size="13">PASS: on-delay blocks trip at 14s</text>
+<text x="18" y="495" fill="#d6deeb" font-family="monospace" font-size="13">PASS: on-delay trips after 15s persistent</text>
+<text x="18" y="514" fill="#d6deeb" font-family="monospace" font-size="13">PASS: fleeting excursion resets on-delay</text>
+<text x="18" y="533" fill="#d6deeb" font-family="monospace" font-size="13">PASS: timer runs from second excursion</text>
+<text x="18" y="552" fill="#d6deeb" font-family="monospace" font-size="13">PASS: off-delay alarm trips first</text>
+<text x="18" y="571" fill="#d6deeb" font-family="monospace" font-size="13">PASS: off-delay holds alarm on first clear</text></svg>
